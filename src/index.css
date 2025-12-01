@@ -4,6 +4,72 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background: #f5f6fa;
+@layer base {
+  :root {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: theme("colors.slate.50");
+    color: theme("colors.slate.900");
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  :root.dark {
+    background-color: theme("colors.slate.950");
+    color: theme("colors.slate.100");
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  ::selection {
+    @apply bg-blue-500/30 text-slate-900;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 shadow-xl ring-1 ring-slate-200/60 backdrop-blur dark:bg-slate-900/60 dark:ring-slate-800/60;
+  }
+}
+
+.ag-theme-quartz {
+  --ag-font-family: "Inter", system-ui, sans-serif;
+  --ag-font-size: 14px;
+  --ag-border-color: #e2e8f0;
+  --ag-row-border-color: #f1f5f9;
+  --ag-background-color: #ffffff;
+  --ag-foreground-color: #0f172a;
+  --ag-header-background-color: #f8fafc;
+  --ag-header-foreground-color: #0f172a;
+  --ag-odd-row-background-color: #f8fafc;
+  --ag-selected-row-background-color: #e0f2fe;
+  --ag-selected-row-border-color: #38bdf8;
+  --ag-checkbox-background-color: #ffffff;
+  --ag-checkbox-border-color: #cbd5f5;
+  --ag-header-row-height: 40px;
+  --ag-row-height: 40px;
+  --ag-row-hover-color: #eff6ff;
+  --ag-input-border-color: #cbd5e1;
+  --ag-input-focus-border-color: #60a5fa;
+  --ag-chip-background-color: #e0f2fe;
+}
+
+.dark .ag-theme-quartz {
+  --ag-border-color: #1e293b;
+  --ag-row-border-color: #0f172a;
+  --ag-background-color: #020617;
+  --ag-foreground-color: #e2e8f0;
+  --ag-header-background-color: #0f172a;
+  --ag-header-foreground-color: #f8fafc;
+  --ag-odd-row-background-color: #020617;
+  --ag-selected-row-background-color: #0f172a;
+  --ag-selected-row-border-color: #38bdf8;
+  --ag-checkbox-background-color: #0f172a;
+  --ag-checkbox-border-color: #1d2839;
+  --ag-row-hover-color: #020617;
+  --ag-input-border-color: #1f2937;
+  --ag-input-focus-border-color: #60a5fa;
+  --ag-chip-background-color: #1d4ed8;
 }

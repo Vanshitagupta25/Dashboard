@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { AgGridReact } from "ag-grid-react";
 
 import "ag-grid-community/styles/ag-grid.css";
-import "ag-grid-community/styles/ag-theme-alpine.css";
+import "ag-grid-community/styles/ag-theme-quartz.css";
 
 const EmployeeTable = ({ rowData }) => {
   const columnDefs = useMemo(
@@ -24,7 +24,7 @@ const EmployeeTable = ({ rowData }) => {
   );
 
   return (
-    <div className="ag-theme-alpine w-full" style={{ height: 550 }}>
+    <div className="ag-theme-quartz h-[60vh] min-h-[420px] max-h-[720px] w-full rounded-2xl">
       <AgGridReact
         rowData={rowData}
         columnDefs={columnDefs}
